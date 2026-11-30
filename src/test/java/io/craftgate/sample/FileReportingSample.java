@@ -26,7 +26,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class FileReportingSample {
 
-    private final Craftgate craftgate = new Craftgate("api-key-2", "secret-key", "http://localhost:8000");
+    private final Craftgate craftgate = new Craftgate("api-key", "secret-key", "https://sandbox-api.craftgate.io");
 
     @Test
     void retrieve_daily_transaction_report() {
