@@ -12,15 +12,21 @@ import io.craftgate.response.ReportDemandResponse;
 import io.craftgate.response.ReportFromTemplateResponse;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Collections;
 import java.util.EnumSet;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class FileReportingSample {
 
-    private final Craftgate craftgate = new Craftgate("api-key", "secret-key", "https://sandbox-api.craftgate.io");
+    private final Craftgate craftgate = new Craftgate("api-key-2", "secret-key", "http://localhost:8000");
 
     @Test
     void retrieve_daily_transaction_report() {
@@ -59,7 +65,7 @@ public class FileReportingSample {
     @Test
     void create_report_from_template() {
         CreateReportFromTemplateRequest request = CreateReportFromTemplateRequest.builder()
-                .filter(ReportFilter.reportDate(LocalDateTime.now().minusDays(2), LocalDateTime.now()))
+                .filters(Collections.singletonList(ReportFilter.reportDate(LocalDateTime.now().minusDays(2), LocalDateTime.now())))
                 .fileFormats(EnumSet.of(ReportFileType.CSV))
                 .build();
 
@@ -69,13 +75,21 @@ public class FileReportingSample {
     }
 
     @Test
-    void download_report() {
+    void download_report() throws IOException {
+        Long reportId = 31L;
+        ReportFileType fileType = ReportFileType.CSV;
         RetrieveReportRequest request = RetrieveReportRequest.builder()
-                .fileType(ReportFileType.CSV)
+                .fileType(fileType)
                 .build();
 
-        String response = new String(craftgate.fileReporting().downloadReport(request, 1L));
-        assertNotNull(response);
+        byte[] report = craftgate.fileReporting().downloadReport(request, reportId);
+        assertNotNull(report);
+        assertTrue(report.length > 0);
+
+        Path reportFile = Paths.get("build", "report-" + reportId + "." + fileType.name().toLowerCase());
+        Files.createDirectories(reportFile.getParent());
+        Files.write(reportFile, report);
+        System.out.println("Report saved to " + reportFile.toAbsolutePath());
     }
 
     @Test

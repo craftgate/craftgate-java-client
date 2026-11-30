@@ -7,6 +7,7 @@ import io.craftgate.request.dto.ReportFilter;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDateTime;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.EnumSet;
 
@@ -21,7 +22,7 @@ public class CreateReportFromTemplateRequestJsonTest {
     void should_serialize_report_date_filter_and_file_format() {
         //given
         CreateReportFromTemplateRequest request = CreateReportFromTemplateRequest.builder()
-                .filter(ReportFilter.reportDate(startDate, endDate))
+                .filters(Collections.singletonList(ReportFilter.reportDate(startDate, endDate)))
                 .fileFormats(EnumSet.of(ReportFileType.XLSX))
                 .build();
 
@@ -36,7 +37,7 @@ public class CreateReportFromTemplateRequestJsonTest {
     void should_omit_file_formats_when_not_set() {
         //given
         CreateReportFromTemplateRequest request = CreateReportFromTemplateRequest.builder()
-                .filter(ReportFilter.reportDate(startDate, endDate))
+                .filters(Collections.singletonList(ReportFilter.reportDate(startDate, endDate)))
                 .build();
 
         //when
@@ -50,11 +51,12 @@ public class CreateReportFromTemplateRequestJsonTest {
     void should_keep_filters_in_insertion_order() {
         //given
         CreateReportFromTemplateRequest request = CreateReportFromTemplateRequest.builder()
-                .filter(ReportFilter.builder()
-                        .name("status")
-                        .values(Collections.<Object>singletonList("SUCCESS"))
-                        .build())
-                .filter(ReportFilter.reportDate(startDate, endDate))
+                .filters(Arrays.asList(
+                        ReportFilter.builder()
+                                .name("status")
+                                .values(Collections.<Object>singletonList("SUCCESS"))
+                                .build(),
+                        ReportFilter.reportDate(startDate, endDate)))
                 .fileFormats(EnumSet.of(ReportFileType.CSV))
                 .build();
 

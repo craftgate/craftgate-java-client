@@ -7,7 +7,6 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
-import lombok.Singular;
 import lombok.experimental.SuperBuilder;
 
 import java.util.List;
@@ -20,7 +19,6 @@ import java.util.Set;
 @EqualsAndHashCode(callSuper = false)
 public class CreateReportFromTemplateRequest extends BaseRequest {
 
-    @Singular
     private List<ReportFilter> filters;
 
     private Set<ReportFileType> fileFormats;
