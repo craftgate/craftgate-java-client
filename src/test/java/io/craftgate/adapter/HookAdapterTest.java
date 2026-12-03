@@ -17,7 +17,7 @@ public class HookAdapterTest {
     private final HookAdapter adapter = new HookAdapter(RequestOptions.builder()
             .apiKey("api-key")
             .secretKey("secret-key")
-            .baseUrl("https://sandbox-api.craftgate.io")
+            .baseUrl("https://example.invalid")
             .build());
 
     private static WebhookData webhookData() {
