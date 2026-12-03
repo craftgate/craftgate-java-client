@@ -17,7 +17,7 @@ public class PaymentAdapterTest {
     private final PaymentAdapter adapter = new PaymentAdapter(RequestOptions.builder()
             .apiKey("api-key")
             .secretKey("secret-key")
-            .baseUrl("https://sandbox-api.craftgate.io")
+            .baseUrl("https://example.invalid")
             .build());
 
     private static Map<String, String> params(String hash) {

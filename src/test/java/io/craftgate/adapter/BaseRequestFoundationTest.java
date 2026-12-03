@@ -30,7 +30,7 @@ public class BaseRequestFoundationTest {
     private final RequestOptions requestOptions = RequestOptions.builder()
             .apiKey("api-key")
             .secretKey("secret-key")
-            .baseUrl("https://sandbox-api.craftgate.io")
+            .baseUrl("https://example.invalid")
             .build();
 
     private final PaymentTokenAdapter bodyAdapter = new PaymentTokenAdapter(requestOptions);
