@@ -7,6 +7,8 @@ import io.craftgate.request.common.RequestOptions;
 import io.craftgate.request.common.RequestQueryParamsBuilder;
 import io.craftgate.response.*;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.Map;
 
 public class PaymentAdapter extends BaseAdapter {
@@ -219,24 +221,6 @@ public class PaymentAdapter extends BaseAdapter {
                 verifyCardRequest, VerifyCardResponse.class);
     }
 
-    public PaymentTransactionApprovalListResponse approvePaymentTransactions(ApprovePaymentTransactionsRequest approvePaymentTransactionsRequest) {
-        String path = "/payment/v1/payment-transactions/approve";
-        return HttpClient.post(requestOptions.getBaseUrl() + path, createHeaders(approvePaymentTransactionsRequest, path, requestOptions),
-                approvePaymentTransactionsRequest, PaymentTransactionApprovalListResponse.class);
-    }
-
-    public PaymentTransactionApprovalListResponse disapprovePaymentTransactions(DisapprovePaymentTransactionsRequest disapprovePaymentTransactionsRequest) {
-        String path = "/payment/v1/payment-transactions/disapprove";
-        return HttpClient.post(requestOptions.getBaseUrl() + path, createHeaders(disapprovePaymentTransactionsRequest, path, requestOptions),
-                disapprovePaymentTransactionsRequest, PaymentTransactionApprovalListResponse.class);
-    }
-
-    public PaymentTransactionResponse updatePaymentTransaction(UpdatePaymentTransactionRequest updatePaymentTransactionRequest) {
-        String path = "/payment/v1/payment-transactions/" + updatePaymentTransactionRequest.getPaymentTransactionId();
-        return HttpClient.put(requestOptions.getBaseUrl() + path, createHeaders(updatePaymentTransactionRequest, path, requestOptions),
-                updatePaymentTransactionRequest, PaymentTransactionResponse.class);
-    }
-
     public Object createApplePayMerchantSession(ApplePayMerchantSessionCreateRequest applePayMerchantSessionCreateRequest) {
         String path = "/payment/v1/apple-pay/merchant-sessions";
         return HttpClient.post(requestOptions.getBaseUrl() + path, createHeaders(applePayMerchantSessionCreateRequest, path, requestOptions),
@@ -311,6 +295,10 @@ public class PaymentAdapter extends BaseAdapter {
     }
 
     public boolean is3DSecureCallbackVerified(String threeDSecureCallbackKey, Map<String, String> params) {
+        if (threeDSecureCallbackKey == null || params == null || params.get("hash") == null) {
+            return false;
+        }
+
         String hash = params.get("hash");
         String hashString = threeDSecureCallbackKey +
                 "###" +
@@ -327,6 +315,9 @@ public class PaymentAdapter extends BaseAdapter {
                 params.getOrDefault("callbackStatus", "");
 
         String hashedParams = HashGenerator.generateHash(hashString);
-        return hash.equals(hashedParams);
+        // Constant time comparison so the hash cannot be guessed by measuring response times.
+        return MessageDigest.isEqual(
+                hashedParams.getBytes(StandardCharsets.UTF_8),
+                hash.getBytes(StandardCharsets.UTF_8));
     }
 }
