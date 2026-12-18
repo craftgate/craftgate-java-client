@@ -18,7 +18,6 @@ public enum PaymentMethod {
     AFTERPAY,
     INSTANT_TRANSFER,
     STRIPE,
-    HEPSIPAY,
     GARANTI_PAY,
     JUZDAN,
     YKB_WORLD_PAY,

@@ -21,7 +21,6 @@ public enum PaymentProvider {
     AFTERPAY,
     APPLEPAY,
     GOOGLEPAY,
-    HEPSIPAY,
     STRIPE,
     KASPI,
     INSTANT_TRANSFER,
