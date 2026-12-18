@@ -43,5 +43,8 @@ public enum PaymentMethod {
     BKM_EXPRESS,
     CECABANK_BIZUM,
     PAYLANDS_BIZUM,
-    ISBANK_IDEAL
+    ISBANK_IDEAL,
+    KARACA_FINANS,
+    ISPAY_POS_APM,
+    PAYGURU
 }
