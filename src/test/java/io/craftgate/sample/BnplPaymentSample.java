@@ -231,7 +231,54 @@ public class BnplPaymentSample {
         InitBnplPaymentResponse response = craftgate.payment().initBnplPayment(request);
         assertNotNull(response.getPaymentId());
         assertEquals(PaymentStatus.WAITING, response.getPaymentStatus());
-        assertEquals(ApmAdditionalAction.WAIT_FOR_WEBHOOK, response.getAdditionalAction());
+        assertEquals(ApmAdditionalAction.SHOW_HTML_CONTENT, response.getAdditionalAction());
+    }
+
+    @Test
+    void init_payguru_bnpl_payment() {
+        BigDecimal price = new BigDecimal("100");
+
+        Map<String, Object> additionalParams = new HashMap<>();
+        additionalParams.put("buyerName", "John Doe");
+        additionalParams.put("buyerPhoneNumber", "5551112233");
+
+        List<PaymentItem> paymentItemRequests = new ArrayList<>();
+        paymentItemRequests.add(PaymentItem.builder()
+                .name("item-1")
+                .externalId("externalId")
+                .price(new BigDecimal("100"))
+                .build());
+
+        List<BnplPaymentCartItem> items = new ArrayList<>();
+        items.add(BnplPaymentCartItem.builder()
+                .id("26020874")
+                .name("Item 1")
+                .brandName("26010303")
+                .type(BnplCartItemType.OTHER)
+                .unitPrice(new BigDecimal("100"))
+                .quantity(1)
+                .build());
+
+        InitBnplPaymentRequest request = InitBnplPaymentRequest.builder()
+                .price(price)
+                .paidPrice(price)
+                .currency(Currency.TRY)
+                .apmType(ApmType.PAYGURU)
+                .apmOrderId(UUID.randomUUID().toString())
+                .paymentGroup(PaymentGroup.PRODUCT)
+                .conversationId("conversationId")
+                .externalId("externalId")
+                .callbackUrl("https://www.your-website.com/bnpl-callback")
+                .items(paymentItemRequests)
+                .cartItems(items)
+                .additionalParams(additionalParams)
+                .build();
+
+        InitBnplPaymentResponse response = craftgate.payment().initBnplPayment(request);
+        assertNotNull(response.getPaymentId());
+        assertNotNull(response.getRedirectUrl());
+        assertEquals(PaymentStatus.WAITING, response.getPaymentStatus());
+        assertEquals(ApmAdditionalAction.REDIRECT_TO_URL, response.getAdditionalAction());
     }
 
     @Test
