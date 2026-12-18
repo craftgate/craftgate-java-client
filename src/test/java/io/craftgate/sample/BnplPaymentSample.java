@@ -1,10 +1,12 @@
 package io.craftgate.sample;
 
 import io.craftgate.Craftgate;
+import io.craftgate.model.ApmAdditionalAction;
 import io.craftgate.model.ApmType;
 import io.craftgate.model.BnplCartItemType;
 import io.craftgate.model.Currency;
 import io.craftgate.model.PaymentGroup;
+import io.craftgate.model.PaymentStatus;
 import io.craftgate.request.ApproveBnplPaymentRequest;
 import io.craftgate.request.BnplPaymentOfferRequest;
 import io.craftgate.request.BnplLimitInquiryRequest;
@@ -19,6 +21,7 @@ import org.junit.jupiter.api.Test;
 import java.math.BigDecimal;
 import java.util.*;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 public class BnplPaymentSample {
@@ -183,6 +186,52 @@ public class BnplPaymentSample {
 
         InitBnplPaymentResponse response = craftgate.payment().initBnplPayment(request);
         assertNotNull(response.getRedirectUrl());
+    }
+
+    @Test
+    void init_compay_bnpl_payment() {
+        BigDecimal price = new BigDecimal("100");
+
+        Map<String, Object> additionalParams = new HashMap<>();
+        additionalParams.put("buyerName", "John Doe");
+        additionalParams.put("buyerPhoneNumber", "5551112233");
+
+        List<PaymentItem> paymentItemRequests = new ArrayList<>();
+        paymentItemRequests.add(PaymentItem.builder()
+                .name("item-1")
+                .externalId("externalId")
+                .price(new BigDecimal("100"))
+                .build());
+
+        List<BnplPaymentCartItem> items = new ArrayList<>();
+        items.add(BnplPaymentCartItem.builder()
+                .id("26020874")
+                .name("Item 1")
+                .brandName("26010303")
+                .type(BnplCartItemType.OTHER)
+                .unitPrice(new BigDecimal("100"))
+                .quantity(1)
+                .build());
+
+        InitBnplPaymentRequest request = InitBnplPaymentRequest.builder()
+                .price(price)
+                .paidPrice(price)
+                .currency(Currency.TRY)
+                .apmType(ApmType.COMPAY_BNPL)
+                .apmOrderId(UUID.randomUUID().toString())
+                .paymentGroup(PaymentGroup.PRODUCT)
+                .conversationId("conversationId")
+                .externalId("externalId")
+                .callbackUrl("https://www.your-website.com/bnpl-callback")
+                .items(paymentItemRequests)
+                .cartItems(items)
+                .additionalParams(additionalParams)
+                .build();
+
+        InitBnplPaymentResponse response = craftgate.payment().initBnplPayment(request);
+        assertNotNull(response.getPaymentId());
+        assertEquals(PaymentStatus.WAITING, response.getPaymentStatus());
+        assertEquals(ApmAdditionalAction.WAIT_FOR_WEBHOOK, response.getAdditionalAction());
     }
 
     @Test
