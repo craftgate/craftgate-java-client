@@ -40,5 +40,8 @@ public enum PaymentMethod {
     SETCARD_GIFT,
     IWALLET,
     PAPEL,
-    BKM_EXPRESS
+    BKM_EXPRESS,
+    CECABANK_BIZUM,
+    PAYLANDS_BIZUM,
+    ISBANK_IDEAL
 }
