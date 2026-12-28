@@ -17,6 +17,14 @@ description = "API key or secret key passed to the Craftgate client"
 regex = '''(?:new\s+Craftgate\(\s*"(?:[^"]*"\s*,\s*")?|\.(?:apiKey|secretKey)\(\s*")([A-Za-z0-9+/=_-]{16,})"'''
 keywords = ["craftgate(", "apikey(", "secretkey("]
 
+# The default rules skip every value that contains "sandbox", and Craftgate sandbox
+# keys start with "sandbox-". This finds them wherever they are written.
+[[rules]]
+id = "craftgate-sandbox-key"
+description = "Craftgate sandbox API key or secret key"
+regex = '''\bsandbox-[A-Za-z0-9]{20,}'''
+keywords = ["sandbox-"]
+
 [[allowlists]]
 description = "Sample values in the tests"
 regexes = [
