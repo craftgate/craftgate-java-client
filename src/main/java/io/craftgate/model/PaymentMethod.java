@@ -18,7 +18,6 @@ public enum PaymentMethod {
     AFTERPAY,
     INSTANT_TRANSFER,
     STRIPE,
-    HEPSIPAY,
     GARANTI_PAY,
     JUZDAN,
     YKB_WORLD_PAY,
@@ -40,5 +39,11 @@ public enum PaymentMethod {
     SETCARD_GIFT,
     IWALLET,
     PAPEL,
-    BKM_EXPRESS
+    BKM_EXPRESS,
+    CECABANK_BIZUM,
+    PAYLANDS_BIZUM,
+    ISBANK_IDEAL,
+    KARACA_FINANS,
+    ISPAY_POS_APM,
+    PAYGURU
 }

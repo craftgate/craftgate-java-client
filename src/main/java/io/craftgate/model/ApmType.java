@@ -48,5 +48,11 @@ public enum ApmType {
     TOM_FINANCE,
     VODAFONE_DCB,
     ALBARAKA,
-    ZIP
+    ZIP,
+    KARACA_FINANS,
+    PAYGURU,
+    COMPAY_BNPL,
+    CECABANK_BIZUM,
+    PAYLANDS_BIZUM,
+    ISBANK_IDEAL
 }

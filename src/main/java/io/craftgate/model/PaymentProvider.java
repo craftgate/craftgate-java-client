@@ -21,7 +21,6 @@ public enum PaymentProvider {
     AFTERPAY,
     APPLEPAY,
     GOOGLEPAY,
-    HEPSIPAY,
     STRIPE,
     KASPI,
     INSTANT_TRANSFER,
@@ -44,5 +43,12 @@ public enum PaymentProvider {
     PAPEL,
     ALBARAKA,
     BKM_EXPRESS,
-    OFFLINE
+    OFFLINE,
+    KARACA_FINANS,
+    VODAFONE_DCB,
+    PAYGURU,
+    COMPAY_BNPL,
+    CECABANK_BIZUM,
+    PAYLANDS_BIZUM,
+    ISBANK_IDEAL
 }

@@ -6,6 +6,5 @@ public enum PaymentSource {
     CHECKOUT_FORM,
     PAY_BY_LINK,
     JUZDAN,
-    HEPSIPAY,
     MONO,
 }
