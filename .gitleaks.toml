@@ -1,0 +1,41 @@
+# Gitleaks configuration, used by .github/workflows/secret-scan.yml.
+#
+# Only made-up sample values are allowed here, one by one. There is no blanket
+# rule for src/test: a real key pasted into a sample to try it out is the most
+# likely leak in this repository. A real key is never added; it is revoked.
+
+[extend]
+useDefault = true
+
+# The default rules look for an assignment (apiKey = "..."), so they miss keys
+# passed as arguments: new Craftgate("...", "...") and
+# RequestOptions.builder().apiKey("...").secretKey("...").
+# Placeholders such as "api-key" are too short to match.
+[[rules]]
+id = "craftgate-client-key"
+description = "API key or secret key passed to the Craftgate client"
+regex = '''(?:new\s+Craftgate\(\s*"(?:[^"]*"\s*,\s*")?|\.(?:apiKey|secretKey)\(\s*")([A-Za-z0-9+/=_-]{16,})"'''
+keywords = ["craftgate(", "apikey(", "secretkey("]
+
+# The default rules skip every value that contains "sandbox", and Craftgate sandbox
+# keys start with "sandbox-". This finds them wherever they are written.
+[[rules]]
+id = "craftgate-sandbox-key"
+description = "Craftgate sandbox API key or secret key"
+regex = '''\bsandbox-[A-Za-z0-9]{20,}'''
+keywords = ["sandbox-"]
+
+[[allowlists]]
+description = "Sample values in the tests"
+regexes = [
+    # HookAdapterTest, HookSample
+    '''^Aoh7tReTybO6wOjBmOJFFsOR53SBojEp$''',
+    # HookAdapterTest
+    '''^0wRB5XqWJxwwPbn5Z9TcbHh8EGYFufSYTsRMB74N095=$''',
+    # PaymentSample
+    '''^456d1297-908e-4bd6-a13b-4be31a6e47d5$''',
+    # BkmExpressSample
+    '''^23f4e147-2c4e-4a2c-8a67-9c783d813b79$''',
+    # PaymentSample
+    '''^6d7e66b5-9b1c-4c1d-879a-2557b651096e$''',
+]
